@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dashboard_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="sriram.complexnavigationwithfragments.DashboardFragment"
+        android:label="Dashboard">
+
+        <action
+            android:id="@+id/action_dashboard_to_details"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="sriram.complexnavigationwithfragments.DetailsFragment"
+        android:label="Details">
+
+        <argument
+            android:name="username"
+            app:argType="string" />
+
+        <deepLink
+            app:uri="app://complexnavigation/details/{username}" />
+    </fragment>
+
+</navigation>

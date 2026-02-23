@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="sriram.complexnavigationwithfragments.HomeFragment"
+        android:label="Home">
+
+        <action
+            android:id="@+id/action_home_to_dashboard_graph"
+            app:destination="@id/dashboard_graph" />
+
+        <deepLink
+            app:uri="app://complexnavigation/home" />
+    </fragment>
+
+    <!-- Nested Graph -->
+    <include app:graph="@navigation/dashboard_nav_graph" />
+
+</navigation>
